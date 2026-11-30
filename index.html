@@ -83,6 +83,30 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Cloudflare Web Analytics（v27，2026-11-29）：唔用 cookie，只計瀏覽次數同來源 -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc9b260e16a048bb955b8cefeda0613b"}'></script>
+    <!-- Google Analytics（v28，2026-11-30）：計 WhatsApp／電話／電郵／IG 撳擊；唔會送出查詢表格內容 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MJXMVRGXBM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MJXMVRGXBM');
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var ev = h.indexOf('https://wa.me/') === 0 ? 'whatsapp_click'
+          : h.indexOf('tel:') === 0 ? 'phone_click'
+          : h.indexOf('mailto:') === 0 ? 'email_click'
+          : h.indexOf('instagram.com') > -1 ? 'instagram_click' : '';
+        if (!ev) return;
+        var sec = a.closest('section[id]');
+        gtag('event', ev, {
+          link_type: h.indexOf('?text=') > -1 ? 'inquiry_form' : 'direct_link',
+          page_section: sec ? sec.id : 'other',
+          site_lang: document.documentElement.lang || ''
+        });
+      }, true);
+    </script>
     <script type="module" crossorigin src="/assets/index-E61PH62M.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CpFmuXlS.css">
   </head>
