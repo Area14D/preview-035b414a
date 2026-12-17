@@ -1581,3 +1581,74 @@ html[lang='en'] .lp-nav nav a {
     letter-spacing: 0;
   }
 }
+
+/* ── 2026-12-17 手機第一屏（廣告 81% 點擊係手機）：實景相（唔裁，按螢幕高度縮細）＋頁名＋價錢＋WhatsApp 掣，唔使碌就見到 ── */
+.lp-quick {
+  display: none;
+}
+@media (max-width: 860px) {
+  .fr-cover .fr-in {
+    gap: 0;
+  }
+  .fr-cover.fr-shot .fr-photo {
+    justify-self: start;
+    margin: 0;
+  }
+  .fr-cover .fr-photo img {
+    width: auto;
+    /* 56 選單＋28 相片說明＋約 132 價錢同掣＋留白 */
+    max-height: max(260px, calc(100svh - 246px));
+  }
+  .fr-cover .fr-photo figcaption {
+    margin-top: 8px;
+    padding: 0;
+  }
+  .lp-quick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 14px 16px;
+    margin-top: 16px;
+  }
+  .lp-quick-name {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  html[lang='en'] .lp-quick-name {
+    letter-spacing: var(--track-head);
+  }
+  .lp-quick-price {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .lp-quick-price b {
+    font-family: var(--f-display);
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--fg);
+  }
+  .lp-quick .lp-btn {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .fr-cover .fr-copy {
+    margin-top: 56px;
+  }
+  .fr-cover .lp-cta {
+    display: none; /* 上面第一屏已經有同一粒掣，頂部選單亦一直跟住 */
+  }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .lp-quick {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+  }
+  .lp-quick .lp-btn {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
